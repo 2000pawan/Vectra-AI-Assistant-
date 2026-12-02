@@ -1,8 +1,9 @@
-"""Vercel entry point (NEW file; nothing existing is modified).
+"""Vercel entry point. Vercel finds the top-level `app` in this file and sends every request to it.
 
 Vercel functions have no persistent disk, so ChromaDB's folder cannot be used there. This file
 keeps the index in memory and builds it from kb/ when the function starts (13 small chunks, one
-embedding call). It reuses all the existing code: same pipeline, same guardrails, same chat page.
+embedding call). It reuses all the existing code: same pipeline, same guardrails, same chat page,
+which the app serves itself at GET / and /static/...
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import math
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from vectra_kb.api import RateLimiter, create_app  # noqa: E402
@@ -64,7 +65,6 @@ def _build():
 
 _assistant, _settings = _build()
 
-# Frontend files are served by the app itself (GET / and /static/...), as in local mode.
 app = create_app(lambda: (_assistant, _settings))
 # Set the state directly too, so it works even if the platform does not run startup events.
 app.state.assistant = _assistant
