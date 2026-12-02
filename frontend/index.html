@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectra IT Help</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">V</span>
+        <div>
+          <h1>Vectra IT Help</h1>
+          <p>Answers come only from the IT knowledge base</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <h2>How can IT help today?</h2>
+        <p>Ask a question, or try one of these:</p>
+        <div class="examples" id="examples"></div>
+      </section>
+    </main>
+
+    <form id="form" class="composer" autocomplete="off">
+      <textarea id="input" rows="1" maxlength="1000"
+                placeholder="Type your IT question…" aria-label="Your question"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <p class="note">Never share your password or OTP. IT will never ask for them.</p>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
